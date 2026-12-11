@@ -8,7 +8,7 @@ I came to this from networks and data centers (CCNP/CCDP; designed and delivered
 
 **Fixing the engine, not the GPU, cut LLM cost 2.8x.** Qwen3-8B on one A100 at batch 1: HF transformers (eager) takes 31.2 ms per token, vLLM 11.2 ms, i.e. $9.66 vs $3.47 per 1M tokens at $1.114/h. The GPU sits idle 49% of every step while the CPU launches ~2,100 small kernels, so a faster card would not help; CUDA Graphs and kernel fusion would (calculated). I pre-registered six predictions before renting the GPU; four held.
 
-→ [Experiment notes](https://github.com/vkolupaev/gpu-infra-lab/blob/main/experiments/2026-11-24-prefill-decode.md) · Also: [a load-test trap that makes median TTFT look 4x worse](https://github.com/vkolupaev/gpu-infra-lab/blob/main/experiments/2026-11-24-waves-rr05.md) · Earlier: [docs PR to vLLM #63802](https://github.com/vllm-project/vllm/pull/63802)
+→ [Notes: the engine, not the GPU (prefill vs decode)](https://github.com/vkolupaev/gpu-infra-lab/blob/main/experiments/2026-11-24-prefill-decode.md) · Also: [a load-test trap that makes median TTFT look 4x worse](https://github.com/vkolupaev/gpu-infra-lab/blob/main/experiments/2026-11-24-waves-rr05.md) · Earlier: [docs PR to vLLM #63802](https://github.com/vllm-project/vllm/pull/63802)
 
 ### Focus
 
